@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ShahanBabar — Cinematic Photography</title>
+  <meta name="description" content="ShahanBabar — Cinematic photography. Portraits, landscapes and storytelling through light." />
+  <meta name="author" content="ShahanBabar" />
+  <meta name="keywords" content="ShahanBabar, photography, cinematic, portfolio, portraits, landscapes" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --accent: #38bdf8;
+      --bg: #070707;
+      --muted: #9ca3af;
+      --card: #0f1720;
+    }
+    html,body{height:100%}
+    body{
+      background:var(--bg);
+      color: #e6eef8;
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    h1,h2,h3{font-family:'Playfair Display', serif}
+    .hero-bg{ background-size:cover; background-position:center; will-change:transform; transform-origin: center; }
+    .film-grain{ background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" opacity="0.03"><rect width="100%" height="100%" fill="%23000000"/><circle cx="10" cy="10" r="0.5" fill="%23ffffff"/></svg>'); mix-blend-mode: overlay; pointer-events:none; }
+    .nav-link{position:relative;padding-bottom:6px}
+    .nav-link::after{ content:''; position:absolute; left:50%; transform:translateX(-50%); bottom:0; height:2px; width:0; background:var(--accent); transition:width .35s cubic-bezier(.2,.9,.2,1); }
+    .nav-link:hover::after, .nav-link.active::after{ width:100% }
+    .masonry { display:grid; grid-template-columns:repeat(12,1fr); gap:18px; align-items:start; }
+    .masonry-item{ border-radius:12px; overflow:hidden; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02)); box-shadow: 0 10px 25px rgba(2,6,23,0.6); transition: transform .6s cubic-bezier(.2,.9,.2,1), filter .4s; cursor:pointer; }
+    .masonry-item:hover{ transform: translateY(-8px) scale(1.02); filter:brightness(1.03) }
+    .masonry-item img{ width:100%; height:100%; object-fit:cover; display:block }
+    .span-6{ grid-column:span 6 } .span-4{ grid-column:span 4 } .span-3{ grid-column:span 3 } .span-8{ grid-column:span 8 }
+    .lightbox{ background:rgba(2,6,23,0.95); backdrop-filter:blur(6px); position:fixed; inset:0; display:flex; align-items:center; justify-content:center; z-index:60; padding:24px; opacity:0; pointer-events:none; transition:opacity .25s }
+    .lightbox.active{ opacity:1; pointer-events:auto }
+    .lightbox img{ max-width:95%; max-height:90%; border-radius:10px; box-shadow:0 30px 80px rgba(2,6,23,0.8) }
+    .close-btn{ position:absolute; right:28px; top:28px; font-size:28px; background:transparent; border:0; color:#fff; cursor:pointer }
+    a:focus, button:focus, input:focus, textarea:focus{ outline:2px solid rgba(56,189,248,0.18); outline-offset:3px }
+    @media (max-width:1024px){ .span-6{ grid-column:span 12 } .span-8{ grid-column:span 12 } .span-4{ grid-column:span 6 } .span-3{ grid-column:span 6 } }
+    @media (max-width:640px){ .masonry{ gap:12px } }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="header" class="fixed inset-x-0 top-0 z-50">
+    <div class="backdrop-blur-md bg-black/40">
+      <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="#" class="text-white text-lg md:text-2xl font-semibold tracking-wider">ShahanBabar</a>
+        <nav class="hidden md:flex items-center gap-8" aria-label="Primary">
+          <a href="#portfolio" class="nav-link text-sm text-gray-300 hover:text-white">Portfolio</a>
+          <a href="#about" class="nav-link text-sm text-gray-300 hover:text-white">About</a>
+          <a href="#contact" class="nav-link text-sm text-gray-300 hover:text-white">Contact</a>
+        </nav>
+        <div class="md:hidden">
+          <button id="menu-toggle" aria-label="Open menu" class="p-2 rounded-md bg-white/5">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile nav -->
+  <div id="mobile-nav" class="fixed inset-0 z-40 hidden">
+    <div class="absolute inset-0 bg-black/70" aria-hidden="true"></div>
+    <div class="relative z-50 h-full flex items-center">
+      <div class="bg-[#070707] w-full p-6">
+        <button id="mobile-close" class="text-gray-300 mb-8 text-2xl">&times;</button>
+        <nav class="flex flex-col gap-6">
+          <a href="#portfolio" class="text-xl text-white">Portfolio</a>
+          <a href="#about" class="text-xl text-white">About</a>
+          <a href="#contact" class="text-xl text-white">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <main class="relative">
+
+    <!-- Hero with parallax -->
+    <section id="hero" class="relative h-screen overflow-hidden">
+      <div id="hero-bg" class="hero-bg absolute inset-0" style="background-image:url('https://images.unsplash.com/photo-1503264116251-35a269479413?q=80&w=1920&auto=format&fit=crop&ixlib=rb-4.0.3&s=0b3c9b3d2f2e3bf1b6f4e2f1d8f7e1b0');"></div>
+      <div class="absolute inset-0 film-grain mix-blend-overlay pointer-events-none"></div>
+      <div class="relative z-10 container mx-auto px-6 h-full flex flex-col justify-center items-center text-center">
+        <h1 class="text-4xl md:text-6xl lg:text-7xl leading-tight font-extrabold text-white drop-shadow-lg">Stories Told<br><span class="text-sky-400">Through Light</span></h1>
+        <p class="mt-6 text-gray-300 max-w-2xl">Cinematic frames that dwell in silence and motion — portraits, landscapes, and narrative studies crafted with intention.</p>
+        <div class="mt-10 flex gap-4">
+          <a href="#portfolio" class="inline-block bg-sky-500 hover:bg-sky-600 text-white rounded-md px-6 py-3 font-medium shadow">Explore the Work</a>
+          <a href="#contact" class="inline-block border border-white/10 text-white rounded-md px-6 py-3 font-medium hover:bg-white/5">Book a Session</a>
+        </div>
+      </div>
+      <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black/90 to-transparent pointer-events-none"></div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="container mx-auto px-6 py-20">
+      <div class="max-w-5xl mx-auto text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold">Selected Work</h2>
+        <p class="mt-3 text-sm text-gray-400">An asymmetric edit — curated frames that show my approach to light, texture and human presence.</p>
+      </div>
+
+      <div class="masonry">
+        <div class="masonry-item span-8"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=7a6f7b6d1a2d5f1b0c2f4a6d6e9f0a12" alt="Cinematic Landscape" loading="lazy"></div>
+        <div class="masonry-item span-4"><img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=6f2f7d6d1a2d5f1b0c2f4a6d6e9f0a12" alt="Portrait in Motion" loading="lazy"></div>
+
+        <div class="masonry-item span-4"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=af4b1a6b1c3d7c8e2f1a6d2c3b1e4f9a" alt="Street Portrait" loading="lazy"></div>
+        <div class="masonry-item span-3"><img src="https://images.unsplash.com/photo-1482192596544-9eb780fc7f66?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=b5c2f3d4e6a7b8c9d1e2f3a4b5c6d7e8" alt="Architectural Frame" loading="lazy"></div>
+        <div class="masonry-item span-5"><img src="https://images.unsplash.com/photo-1425321395722-b1dd54a97cf3?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=c8d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5" alt="Ocean Study" loading="lazy"></div>
+
+        <div class="masonry-item span-6"><img src="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=e9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4" alt="Mountain Light" loading="lazy"></div>
+        <div class="masonry-item span-3"><img src="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a9" alt="Night Scene" loading="lazy"></div>
+        <div class="masonry-item span-3"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=f7e6d5c4b3a2918171625343c2b1a09f" alt="Intimate Portrait" loading="lazy"></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="bg-[#050505] py-20">
+      <div class="container mx-auto px-6 max-w-5xl">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+          <div class="md:col-span-1">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d" alt="Portrait Shahan" class="rounded-lg shadow-lg" loading="lazy">
+          </div>
+          <div class="md:col-span-2">
+            <h2 class="text-3xl font-bold">About Me</h2>
+            <p class="mt-4 text-gray-300">I'm <strong class="text-sky-400">ShahanBabar</strong> — a cinematic photographer focused on storytelling. My practice explores the quiet moments between action and silence, using light as a language to record memory and mood.</p>
+            <p class="mt-4 text-gray-400">Started with a film camera, trained my eye on light and composition. I shoot editorial, portraiture, and landscapes — available for commissions and collaborative projects.</p>
+
+            <div class="mt-6 flex gap-3">
+              <a href="#contact" class="inline-block bg-sky-500 hover:bg-sky-600 px-5 py-2 rounded-md text-white">Work With Me</a>
+              <a href="#" class="inline-block border border-white/10 px-5 py-2 rounded-md text-white/90 hover:bg-white/5">Instagram</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="container mx-auto px-6 py-20">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-3xl font-bold text-center">Get In Touch</h2>
+        <p class="mt-3 text-center text-gray-400">Contact for commissions, prints or collaborations.</p>
+
+        <!-- Formspree integration: replace the action URL with your Formspree form ID or your server endpoint -->
+        <form action="https://formspree.io/f/your-form-id" method="POST" class="mt-8 grid grid-cols-1 gap-4">
+          <label class="sr-only" for="name">Full name</label>
+          <input id="name" name="name" required placeholder="Full name" class="w-full bg-[#0c0f14] border border-gray-800 rounded-md px-4 py-3 text-white" />
+
+          <label class="sr-only" for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="Email address" class="w-full bg-[#0c0f14] border border-gray-800 rounded-md px-4 py-3 text-white" />
+
+          <label class="sr-only" for="message">Message</label>
+          <textarea id="message" name="message" rows="6" required placeholder="Tell me about your project..." class="w-full bg-[#0c0f14] border border-gray-800 rounded-md px-4 py-3 text-white"></textarea>
+
+          <div class="flex items-center justify-between gap-4">
+            <button type="submit" class="bg-sky-500 hover:bg-sky-600 px-6 py-3 rounded-md font-medium text-black">Send Message</button>
+            <p class="text-sm text-gray-400">Or email me: <a href="mailto:hello@shahanbabar.com" class="text-sky-400 underline">hello@shahanbabar.com</a></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-800 py-8 text-center text-gray-400">
+    <div class="container mx-auto px-6">
+      <p>&copy; 2025 <strong>ShahanBabar</strong>. All rights reserved.</p>
+      <p class="mt-2 text-sm">Designed for cinematic impact — optimized for performance.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-hidden="true">
+    <button class="close-btn" id="lb-close" aria-label="Close">&times;</button>
+    <img id="lb-img" src="" alt="Expanded artwork" />
+  </div>
+
+  <script>
+    // Parallax hero: translate slightly on scroll for depth
+    const heroBg = document.getElementById('hero-bg');
+    window.addEventListener('scroll', () => {
+      const sc = window.scrollY;
+      heroBg.style.transform = `translateY(${sc * 0.15}px) scale(${1 + sc * 0.0005})`;
+    });
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    const mobileClose = document.getElementById('mobile-close');
+    menuToggle && menuToggle.addEventListener('click', () => mobileNav.classList.remove('hidden'));
+    mobileClose && mobileClose.addEventListener('click', () => mobileNav.classList.add('hidden'));
+
+    // Lightbox
+    const items = document.querySelectorAll('.masonry-item img');
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbClose = document.getElementById('lb-close');
+
+    items.forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lightbox.classList.add('active');
+        lightbox.setAttribute('aria-hidden','false');
+      });
+    });
+    function closeLB(){
+      lightbox.classList.remove('active');
+      lightbox.setAttribute('aria-hidden','true');
+      lbImg.src = '';
+    }
+    lbClose.addEventListener('click', closeLB);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLB();
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLB(); });
+
+    // Intersection for nav active links
+    const navLinks = document.querySelectorAll('nav a');
+    const sections = document.querySelectorAll('main section[id]');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(a => a.classList.remove('active'));
+          const el = document.querySelector(`nav a[href="#${entry.target.id}"]`);
+          el && el.classList.add('active');
+        }
+      });
+    }, {threshold: 0.45});
+    sections.forEach(s => observer.observe(s));
+  </script>
+</body>
+</html>
